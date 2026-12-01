@@ -1,0 +1,11 @@
+{
+  "name": "snyk-sdlc-lab",
+  "version": "1.0.0",
+  "description": "Intentionally vulnerable demo app for practicing where Snyk fits in the SDLC. Never deploy.",
+  "main": "app.js",
+  "license": "MIT",
+  "dependencies": {
+    "express": "4.17.1",
+    "lodash": "4.17.15"
+  }
+}
