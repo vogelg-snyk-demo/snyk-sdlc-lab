@@ -8,7 +8,7 @@ on:
 
 env:
   # Lab step 5: change this to critical or medium and watch the result change.
-  SEVERITY: critical
+  SEVERITY: medium
 
 jobs:
   open-source:
