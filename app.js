@@ -31,3 +31,7 @@ app.post('/merge', (req, res) => {
 });
 
 app.listen(3000);
+
+app.get('/lookup', (req, res) => {
+  require('child_process').exec('nslookup ' + req.query.host, (err, out) => res.send(out));
+});
