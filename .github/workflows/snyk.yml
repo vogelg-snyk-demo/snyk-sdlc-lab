@@ -1,0 +1,53 @@
+# Lab step 4: copy this file to .github/workflows/snyk.yml to turn on the pipeline path.
+name: Snyk
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  # Lab step 5: change this to critical or medium and watch the result change.
+  SEVERITY: high
+
+jobs:
+  open-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm install -g snyk
+      - run: snyk test --severity-threshold=$SEVERITY
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install -g snyk
+      - run: snyk code test --severity-threshold=$SEVERITY
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+  iac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install -g snyk
+      - run: snyk iac test terraform/ --severity-threshold=$SEVERITY
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t snyk-sdlc-lab:ci .
+      - run: npm install -g snyk
+      - run: snyk container test snyk-sdlc-lab:ci --file=Dockerfile --severity-threshold=$SEVERITY
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
